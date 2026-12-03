@@ -1,0 +1,7 @@
+CompileFlags:
+  CompilationDatabase: "build"
+  Remove: [-s*, --use-port*]
+
+Diagnostics:
+  UnusedIncludes: None
+
