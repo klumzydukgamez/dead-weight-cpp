@@ -26,6 +26,10 @@ object_lifetime object::get_lifetime() const {
 	return m_lifetime;
 }
 
+object_lifetime object::get_default_lifetime() const {
+	return object_lifetime::frame;
+}
+
 const name& object::get_name() const {
 	return m_name;
 }
@@ -33,7 +37,5 @@ const name& object::get_name() const {
 void object::set_name(const name& name) {
 	m_name = name;
 }
-
-object_lifetime object::s_DEFAULT_LIFETIME = object_lifetime::frame;
 
 } /* namespace dw */

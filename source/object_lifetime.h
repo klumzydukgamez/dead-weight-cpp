@@ -13,7 +13,7 @@ enum class object_lifetime {
 	multi_frame = 1,
 	level = 2,
 	instance = 3,
-	count = 5
+	count = 4
 };
 
 } /* namespace dw */

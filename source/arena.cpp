@@ -1,6 +1,7 @@
 /* Copyright (c) 2026 Klumzy Duk Gamez
  * See LICENSE.md for terms. */
 
+#include "log.h"
 #include "arena.h"
 
 namespace dw {
@@ -12,7 +13,7 @@ arena::arena(void* buffer, size_t capacity) {
 
 void* arena::allocate(size_t size, size_t alignment) {
 	if (!m_buffer) {
-		/* no memory */
+		log::warning("Arena not supplied memory.");
 		return nullptr;
 	}
 	uintptr_t base = reinterpret_cast<uintptr_t>(m_buffer);
@@ -20,10 +21,11 @@ void* arena::allocate(size_t size, size_t alignment) {
 	uintptr_t aligned = (current + (alignment - 1)) & ~(alignment - 1);
 	size_t padding = aligned - current;
 	if (m_offset + padding + size > m_capacity) {
-		/* out of memory */
+		log::error("Arena out of memory.");
 		return nullptr;
 	}
 	m_offset += padding + size;
+	log::trace("Allocated memory from arena with size and alignment: %lu, %lu.", size, alignment);
 	return reinterpret_cast<void*>(aligned);
 }
 

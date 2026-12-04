@@ -32,8 +32,11 @@ See LICENSE.md for terms
     <canvas id="canvas" oncontextmenu="event.preventDefault()"></canvas>
     <script type='text/javascript'>
         var Module = {
-            canvas: (function() { return document.getElementById('canvas'); })()
-        };
+            canvas: document.getElementById("canvas"),
+   			onExit: function(status) {
+        		console.error("Runtime exited, code: ", status);
+			}
+		};
     </script>
     <script src="dead-weight.js"></script>
 </body>

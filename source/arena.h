@@ -7,6 +7,8 @@
 #include <cstdint>
 #include <cstddef>
 
+#define DW_MEGABYTES_TO_BYTES(mb) mb * 1024 * 1024
+
 namespace dw {
 
 class arena {

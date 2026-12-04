@@ -4,7 +4,10 @@
 #if !defined DW_OBJECT_TPP
 #define DW_OBJECT_TPP
 
+#include "log.h"
 #include "object.h"
+
+#include <type_traits>
 
 namespace dw {
 
@@ -13,6 +16,7 @@ tm_t* cast(object* obj) {
 	DW_MUST_BE_OBJECT(tm_t);
 	if (obj && obj->is_a(tm_t::get_static_type()))
 		return static_cast<tm_t*>(obj);
+	log::warning("Attempt to cast unconnected object types.");
 	return nullptr;
 }
 
@@ -21,6 +25,7 @@ const tm_t* cast(const object* obj) {
 	DW_MUST_BE_OBJECT(tm_t);
 	if (obj && obj->is_a(tm_t::get_static_type()))
 		return static_cast<const tm_t*>(obj);
+	log::warning("Attempt to cast unconnected object types.");
 	return nullptr;
 }
 

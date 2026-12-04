@@ -15,6 +15,8 @@
 
 #define DW_MAKE_OBJECT(child, parent, lifetime)                 \
 public:                                                         \
+	using super = parent;                                       \
+                                                                \
 	static uint64_t get_static_type() {                         \
 		static const uint64_t type = dw::name::hash(#child);    \
 		return type;                                            \
@@ -25,11 +27,13 @@ public:                                                         \
 	bool is_a(uint64_t type) const override {                   \
 		return type == get_static_type() || parent::is_a(type); \
 	}                                                           \
+	dw::object_lifetime get_default_lifetime() const override { \
+		return lifetime;                                        \
+	}                                                           \
                                                                 \
 private:                                                        \
 	template <uint32_t>                                         \
-	friend class dw::object_pool;                               \
-	static inline dw::object_lifetime s_DEFAULT_LIFETIME = lifetime;
+	friend class dw::object_pool;
 
 namespace dw {
 
@@ -56,8 +60,11 @@ public:
 	/* identity */
 	template <uint32_t tm_MAX_OBJECTS>
 	object_pool<tm_MAX_OBJECTS> get_pool() const;
+
 	object_handle get_handle() const;
+
 	object_lifetime get_lifetime() const;
+	virtual object_lifetime get_default_lifetime() const;
 
 	/* attributes */
 	const name& get_name() const;
@@ -71,12 +78,10 @@ private:
 	template <uint32_t>
 	friend class object_pool;
 
-	static object_lifetime s_DEFAULT_LIFETIME;
-
 	void* m_pool = nullptr;
-	object_handle m_handle;
+	object_handle m_handle = {};
 	object_lifetime m_lifetime = object_lifetime::frame;
-	name m_name;
+	name m_name = {};
 };
 
 template <typename tm_t>
